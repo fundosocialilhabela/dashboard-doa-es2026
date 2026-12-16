@@ -1,0 +1,592 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Painel de Doações 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Painel de doações do Fundo Social de Ilhabela em 2026: visão geral com indicadores, total por mês, bairros atendidos, famílias e pessoas beneficiadas, e detalhes por categoria.">
+<style>
+/* Layout: brand header, two tabs. "Visão geral" holds the six cards, the monthly column chart and the neighborhoods. "Detalhes por categoria" holds the monthly line charts and their tables. */
+:root {
+  --brand: #0d5c3e;
+  --brand-ink: #ffffff;
+  --bg: #eef3f1;
+  --surface: #ffffff;
+  --surface-2: #f6f9f7;
+  --fg: #1d2722;
+  --muted: #5d6b64;
+  --grid: #e2e8e5;
+  --border: #d5ddd9;
+  --kpi-1: #0d5c3e;
+  --kpi-2: #1ea7e8;
+  --kpi-3: #f59e0b;
+  --kpi-4: #8b5cf6;
+  --kpi-5: #14b8a6;
+  --kpi-6: #64748b;
+  --tint: rgba(13, 92, 62, 0.09);
+  --bar: rgba(13, 92, 62, 0.16);
+  --pill: #e6efeb;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1412;
+    --surface: #161d1a;
+    --surface-2: #1b2420;
+    --fg: #e8efeb;
+    --muted: #9fb0a7;
+    --grid: #2a3530;
+    --border: #2a3530;
+    --tint: rgba(74, 200, 140, 0.12);
+    --bar: rgba(74, 200, 140, 0.22);
+    --pill: #1f2b26;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1412;
+  --surface: #161d1a;
+  --surface-2: #1b2420;
+  --fg: #e8efeb;
+  --muted: #9fb0a7;
+  --grid: #2a3530;
+  --border: #2a3530;
+  --tint: rgba(74, 200, 140, 0.12);
+  --bar: rgba(74, 200, 140, 0.22);
+  --pill: #1f2b26;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Inter, sans-serif;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: 24px;
+}
+.band { background: var(--brand); color: var(--brand-ink); }
+.band-inner { max-width: 1200px; margin: 0 auto; padding: 18px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.brand-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tag { background: #f5c518; color: #1d2722; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+.band h1 { font-size: 1.4rem; font-weight: 700; margin: 0; }
+.band .sub { font-size: 0.95rem; opacity: 0.88; margin: 0 0 12px; }
+.band .stamp { margin-left: auto; font-size: 0.8rem; background: rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 999px; }
+.tabs { display: flex; gap: 4px; }
+.tabs button { font: inherit; font-size: 0.95rem; color: var(--brand-ink); background: transparent; border: 0; padding: 10px 16px; border-radius: 8px 8px 0 0; cursor: pointer; opacity: 0.8; }
+.tabs button[aria-selected="true"] { background: var(--bg); color: var(--fg); opacity: 1; font-weight: 700; }
+.tabs button:focus-visible { outline: 2px solid #f5c518; outline-offset: 2px; }
+
+main { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; padding-top: 18px; min-width: 0; }
+.tab[hidden] { display: none; }
+.tab { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+.intro { margin: 0; font-size: 1.02rem; max-width: 72ch; }
+.intro strong { font-weight: 700; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.kpi .label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.kpi .value { font-size: 1.9rem; font-weight: 700; margin: 4px 0 0; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi .note { font-size: 0.8rem; margin: 2px 0 0; color: var(--accent-ink, var(--muted)); }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; min-width: 0; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.card-head h2 { font-size: 1.15rem; font-weight: 700; margin: 0; }
+.card-head p { margin: 3px 0 0; font-size: 0.9rem; color: var(--muted); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 0.85rem; color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.btn:hover { background: var(--pill); }
+button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.split { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 18px; align-items: start; }
+.people { display: flex; flex-direction: column; gap: 10px; }
+.people .figure { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; }
+.people .figure .k { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+.people .figure .v { display: block; font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.people .figure .d { display: block; font-size: 0.8rem; color: var(--muted); }
+
+.highlights { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.highlights li { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+.highlights .k { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+.highlights .v { display: block; font-size: 1.02rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.highlights .d { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+.chart-wrap { position: relative; height: 340px; }
+.chart-wrap.tall { height: 380px; }
+.section-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; margin: 18px 0 6px; }
+.hint { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; }
+.note-block { font-size: 0.82rem; color: var(--muted); margin: 12px 0 0; }
+
+.table-view { margin-top: 4px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+thead th { color: var(--muted); font-weight: 600; font-size: 0.78rem; background: var(--surface-2); position: sticky; top: 0; }
+thead th:first-child { z-index: 2; background: var(--surface-2); }
+tbody tr:hover td { background: var(--surface-2); }
+tbody tr:hover td:first-child { background: var(--surface-2); }
+tbody td.peak { font-weight: 700; background: var(--tint); }
+tbody td.total { font-weight: 700; }
+tbody td.bar { background-image: linear-gradient(90deg, var(--bar) var(--w, 0%), transparent var(--w, 0%)); background-repeat: no-repeat; }
+tbody td.empty { color: var(--muted); }
+tfoot td { font-weight: 700; border-top: 2px solid var(--border); border-bottom: 0; background: var(--surface-2); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+footer { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; color: var(--muted); padding-top: 6px; }
+
+@media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .chart-wrap { height: 280px; } .chart-wrap.tall { height: 320px; } .band h1 { font-size: 1.2rem; } .kpi .value { font-size: 1.55rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="band">
+  <div class="band-inner">
+    <div class="brand-row">
+      <span class="tag">Painel oficial</span>
+      <h1>Fundo Social de Solidariedade</h1>
+      <span class="stamp">Janeiro a dezembro de 2026</span>
+    </div>
+    <p class="sub">Doações fornecidas, doações recebidas e cestas básicas, mês a mês</p>
+    <nav class="tabs" role="tablist" aria-label="Seções do painel">
+      <button type="button" role="tab" id="tab-btn-geral" aria-controls="tab-geral" aria-selected="true" data-tab="geral">Visão geral</button>
+      <button type="button" role="tab" id="tab-btn-detalhes" aria-controls="tab-detalhes" aria-selected="false" data-tab="detalhes">Detalhes por categoria</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Aba 1: visão geral -->
+  <section class="tab" id="tab-geral" role="tabpanel" aria-labelledby="tab-btn-geral">
+    <p class="intro" id="intro"></p>
+
+    <section class="kpis" aria-label="Indicadores do ano">
+      <div class="kpi" style="--accent: var(--kpi-1); --accent-ink: var(--kpi-1);">
+        <p class="label">Itens fornecidos</p>
+        <p class="value" id="k-forn">—</p>
+        <p class="note">Entregues às famílias, com o Varal Solidário</p>
+      </div>
+      <div class="kpi" style="--accent: var(--kpi-3); --accent-ink: #b45309;">
+        <p class="label">Cestas básicas</p>
+        <p class="value" id="k-cest">—</p>
+        <p class="note">Com e sem Cadastro Único</p>
+      </div>
+      <div class="kpi" style="--accent: var(--kpi-4); --accent-ink: #6d3fd1;">
+        <p class="label">Vestimentas fornecidas</p>
+        <p class="value" id="k-vest">—</p>
+        <p class="note">Categoria mais entregue</p>
+      </div>
+      <div class="kpi" style="--accent: var(--kpi-5); --accent-ink: #0f766e;">
+        <p class="label">Móveis doados</p>
+        <p class="value" id="k-moveis">—</p>
+        <p class="note">Doações fornecidas em 2026</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="t-mes">
+      <div class="card-head">
+        <div>
+          <h2 id="t-mes">Total de doações por mês</h2>
+          <p>Itens fornecidos em cada mês, somando as doações fornecidas e o Varal Solidário.</p>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="c-mes" role="img" aria-labelledby="t-mes"></canvas></div>
+    </section>
+
+    <section class="card" aria-labelledby="t-bairros">
+      <div class="card-head">
+        <div>
+          <h2 id="t-bairros">Bairros que mais recebem doações</h2>
+          <p>Os 10 bairros com mais itens entregues em 2026.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div class="people" aria-label="Pessoas e famílias beneficiadas">
+          <div class="figure">
+            <span class="k">Famílias beneficiadas</span>
+            <span class="v" id="p-fam">—</span>
+            <span class="d">Cada CPF que recebeu doações conta como uma família.</span>
+          </div>
+          <div class="figure">
+            <span class="k">Pessoas beneficiadas</span>
+            <span class="v" id="p-pes">—</span>
+            <span class="d">Soma da composição familiar informada.</span>
+          </div>
+        </div>
+        <div class="chart-wrap tall"><canvas id="c-bairros" role="img" aria-labelledby="t-bairros"></canvas></div>
+      </div>
+      <p class="note-block" id="bairros-note"></p>
+    </section>
+  </section>
+
+  <!-- Aba 2: detalhes por categoria -->
+  <section class="tab" id="tab-detalhes" role="tabpanel" aria-labelledby="tab-btn-detalhes" hidden>
+    <section class="card" aria-labelledby="t-forn">
+      <div class="card-head">
+        <div>
+          <h2 id="t-forn">Doações fornecidas</h2>
+          <p>O que saiu do Fundo para as famílias, mês a mês, incluindo o Varal Solidário.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" data-log="forn" aria-pressed="false">Escala logarítmica</button>
+        </div>
+      </div>
+      <ul class="highlights" id="hl-forn"></ul>
+      <div class="chart-wrap"><canvas id="c-forn" role="img" aria-labelledby="t-forn"></canvas></div>
+      <p class="hint">Na escala normal, a vestimenta de janeiro domina o gráfico. Use a escala logarítmica para ver as outras categorias.</p>
+      <p class="section-label">Tabela mensal</p>
+      <div class="table-view"><div class="table-scroll"><table><thead id="h-forn"></thead><tbody id="b-forn"></tbody><tfoot id="f-forn"></tfoot></table></div></div>
+      <p class="section-label">Varal Solidário por categoria</p>
+      <div class="table-view"><div class="table-scroll"><table><thead id="h-var"></thead><tbody id="b-var"></tbody><tfoot id="f-var"></tfoot></table></div></div>
+    </section>
+
+    <section class="card" aria-labelledby="t-rec">
+      <div class="card-head">
+        <div>
+          <h2 id="t-rec">Doações recebidas</h2>
+          <p>O que os doadores entregaram ao Fundo, mês a mês.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" data-log="rec" aria-pressed="false">Escala logarítmica</button>
+        </div>
+      </div>
+      <ul class="highlights" id="hl-rec"></ul>
+      <div class="chart-wrap"><canvas id="c-rec" role="img" aria-labelledby="t-rec"></canvas></div>
+      <p class="section-label">Tabela mensal</p>
+      <div class="table-view"><div class="table-scroll"><table><thead id="h-rec"></thead><tbody id="b-rec"></tbody><tfoot id="f-rec"></tfoot></table></div></div>
+    </section>
+
+    <section class="card" aria-labelledby="t-cest">
+      <div class="card-head">
+        <div>
+          <h2 id="t-cest">Cestas básicas</h2>
+          <p>Cestas entregues, separadas por cadastro. Meses sem registro aparecem como "—".</p>
+        </div>
+      </div>
+      <ul class="highlights" id="hl-cest"></ul>
+      <div class="chart-wrap"><canvas id="c-cest" role="img" aria-labelledby="t-cest"></canvas></div>
+      <p class="section-label">Tabela mensal</p>
+      <div class="table-view"><div class="table-scroll"><table><thead id="h-cest"></thead><tbody id="b-cest"></tbody><tfoot id="f-cest"></tfoot></table></div></div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <span>Fundo Social de Solidariedade de Ilhabela · Painel de controle 2026</span>
+  <span>Fontes: planilhas de controle mensal e registro do Varal Solidário</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+const DATA = {"months": ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"], "fornecidas": {"Vestimenta": [9054, 2767, 1676, 1460, 2291, 551, 421, 1807, 868, 601, 2995, 171], "Acessórios": [111, 142, 120, 154, 227, 89, 48, 230, 107, 44, 228, 5], "Roupa de cama": [37, 142, 295, 31, 87, 41, 16, 78, 158, 25, 52, 0], "Calçados": [185, 76, 125, 38, 49, 24, 31, 100, 89, 46, 109, 6], "Leite": [4, 0, 2, 35, 9, 65, 7, 114, 293, 38, 0, 0], "Fralda": [23, 6, 13, 60, 33, 8, 63, 177, 23, 16, 28, 15], "Lenço umedecido": [12, 7, 9, 27, 15, 5, 6, 123, 21, 19, 17, 7], "Outros": [31, 89, 13, 121, 41, 25, 12, 77, 53, 30, 2, 0]}, "recebidas": {"Vestimenta": [230, 20, 90, 90, 55, 69, 40, 240, 270, 0, 0, 0], "Acessórios": [60, 0, 15, 6, 22, 3, 11, 23, 198, 0, 0, 0], "Leite": [0, 0, 0, 0, 0, 0, 78, 213, 36, 0, 0, 0], "Produto de higiene": [0, 0, 0, 140, 0, 0, 0, 0, 10, 0, 0, 0], "Kit alimento": [1, 0, 0, 1, 0, 0, 0, 0, 106, 0, 0, 0], "Móveis": [12, 0, 8, 10, 10, 7, 10, 14, 2, 12, 2, 4], "Roupa de cama": [28, 0, 20, 2, 4, 3, 0, 10, 6, 0, 2, 0], "Outros": [60, 0, 2, 5, 4, 0, 0, 12, 51, 0, 0, 0]}, "cestas": {"Sem Cadastro Único": [9, 91, 209, 3, 55, 97, null, null, null, null, 15, 2], "Com Cadastro Único": [2, 30, 63, 5, 25, 35, null, null, null, null, null, null]}, "totals": {"fornecidas": {"Vestimenta": 13555, "Roupa de cama": 783, "Acessórios": 690, "Leite": 567, "Fralda": 465, "Calçados": 417, "Lenço umedecido": 268, "Kit alimento": 264, "Produto de higiene": 127, "Móveis": 70, "Água": 25, "Enxoval": 3}, "recebidas": {"Vestimenta": 1104, "Acessórios": 338, "Leite": 327, "Produto de higiene": 150, "Kit alimento": 108, "Móveis": 91, "Roupa de cama": 75, "Calçados": 56, "Água": 48, "Roupa de banho": 30}}, "varal": {"Vestimenta": [1973, 1629, 989, 949, 1568, null, null, 1484, null, null, 2515, null], "Calçados": [124, 29, 84, 24, 45, null, null, 74, null, null, 81, null], "Roupa de cama": [18, 40, 9, 13, 14, null, null, 44, null, null, 41, null], "Acessórios": [39, 118, 82, 64, 165, null, null, 160, null, null, 187, null], "Roupa de banho": [0, 5, 0, 0, 0, null, null, 0, null, null, 0, null]}, "varal_total": 12567, "varal_dias": 8, "monthly": [9457, 3229, 2253, 1926, 2752, 808, 604, 2706, 1612, 819, 3431, 204], "bairros": [["Barra Velha", 9512], ["Água Branca", 2813], ["Itaquanduba", 2111], ["Reino", 1892], ["Perequê", 1793], ["Bexiga", 1038], ["Green Park", 620], ["Itaguassú", 576], ["Zabumba", 462], ["Portinho", 386]], "families": 1062, "people": 2767, "no_cpf_registers": 209, "moveis": 70};
+
+// Categorical slots in fixed order, never cycled. Light and dark steps from the reference palette.
+const SLOTS = {
+  light: ['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],
+  dark:  ['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263'],
+};
+const SINGLE = { light: '#257de0', dark: '#338ced' };
+
+const isDark = () => {
+  const t = document.documentElement.dataset.theme;
+  if (t === 'dark') return true;
+  if (t === 'light') return false;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+};
+const palette = () => SLOTS[isDark() ? 'dark' : 'light'];
+const single = () => SINGLE[isDark() ? 'dark' : 'light'];
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const nf = (v) => v == null ? '—' : v.toLocaleString('pt-BR');
+const sumArr = (a) => a.reduce((x, y) => x + (y || 0), 0);
+const pct = (part, whole) => whole ? Math.round((part / whole) * 100) + '%' : '—';
+const monthName = { Jan: 'Janeiro', Fev: 'Fevereiro', Mar: 'Março', Abr: 'Abril', Mai: 'Maio', Jun: 'Junho', Jul: 'Julho', Ago: 'Agosto', Set: 'Setembro', Out: 'Outubro', Nov: 'Novembro', Dez: 'Dezembro' };
+
+const CHARTS = {
+  forn: { id: 'c-forn', series: DATA.fornecidas, unit: 'itens', log: false, label: 'Doações fornecidas' },
+  rec:  { id: 'c-rec',  series: DATA.recebidas,  unit: 'itens', log: false, label: 'Doações recebidas' },
+  cest: { id: 'c-cest', series: DATA.cestas,     unit: 'cestas', log: false, label: 'Cestas básicas' },
+};
+const charts = {};
+
+// Totals used in the intro, the KPIs and the highlights.
+const fornTotal = sumArr(Object.values(DATA.fornecidas).flat());
+const recTotal = sumArr(Object.values(DATA.recebidas).flat());
+const cestTotal = sumArr(Object.values(DATA.cestas).flat());
+const vestTotal = sumArr(DATA.fornecidas['Vestimenta']);
+
+function monthTotals(series) {
+  return DATA.months.map((_, mi) => Object.values(series).reduce((a, s) => a + (s[mi] || 0), 0));
+}
+function categoryTotals(series) {
+  return Object.entries(series).map(([k, s]) => [k, sumArr(s)]).sort((a, b) => b[1] - a[1]);
+}
+
+// Intro sentence and KPIs.
+document.getElementById('intro').innerHTML =
+  'Em 2026, o Fundo Social entregou <strong>' + nf(fornTotal) + ' itens</strong> às famílias, recebeu <strong>' + nf(recTotal) +
+  ' itens</strong> de doadores e distribuiu <strong>' + nf(cestTotal) + ' cestas básicas</strong>.';
+document.getElementById('k-forn').textContent = nf(fornTotal);
+document.getElementById('k-cest').textContent = nf(cestTotal);
+document.getElementById('k-vest').textContent = nf(vestTotal);
+document.getElementById('k-moveis').textContent = nf(DATA.moveis);
+
+// Families and people.
+document.getElementById('p-fam').textContent = nf(DATA.families);
+document.getElementById('p-pes').textContent = nf(DATA.people);
+document.getElementById('bairros-note').textContent =
+  'Ficam de fora dos números de famílias e pessoas os ' + nf(DATA.no_cpf_registers) +
+  ' registros sem CPF, que costumam ser instituições. Famílias sem composição informada contam como uma pessoa.';
+
+// Highlights: short sentences computed from the data, so they always match the tables.
+function renderHighlights(key) {
+  const cfg = CHARTS[key];
+  const mt = monthTotals(cfg.series);
+  const ranked = mt.map((v, i) => [i, v]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  const total = sumArr(mt);
+  const cats = categoryTotals(cfg.series);
+  const items = [];
+  if (ranked.length) {
+    items.push(['Mês de maior movimento', monthName[DATA.months[ranked[0][0]]], nf(ranked[0][1]) + ' ' + cfg.unit, 'Total do mês']);
+    if (ranked[1]) items.push(['Segundo mês mais movimentado', monthName[DATA.months[ranked[1][0]]], nf(ranked[1][1]) + ' ' + cfg.unit, 'Total do mês']);
+  }
+  if (cats.length > 1) {
+    items.push(['Destaque entre as categorias', cats[0][0], nf(cats[0][1]) + ' ' + cfg.unit, pct(cats[0][1], total) + ' do total no ano']);
+  } else if (cats.length === 1) {
+    items.push(['Destaque', cats[0][0], nf(cats[0][1]) + ' ' + cfg.unit, 'Total no ano']);
+  }
+  if (key === 'forn' && DATA.varal_total) {
+    items.push(['Varal Solidário', nf(DATA.varal_total) + ' ' + cfg.unit, 'Entregas dos varais', pct(DATA.varal_total, total) + ' das doações fornecidas']);
+  }
+  items.push(['Total no ano', nf(total) + ' ' + cfg.unit, cfg.label, 'Soma de janeiro a dezembro']);
+  document.getElementById('hl-' + key).innerHTML = items.map(([k, v, big, d]) =>
+    '<li><span class="k">' + k + '</span><span class="v">' + v + ' · ' + big + '</span><span class="d">' + d + '</span></li>').join('');
+}
+
+// Line chart for one series group.
+function build(key) {
+  const cfg = CHARTS[key];
+  const pal = palette();
+  const text = cssVar('--muted');
+  const grid = cssVar('--grid');
+  const fg = cssVar('--fg');
+  if (charts[key]) charts[key].destroy();
+  const datasets = Object.entries(cfg.series).map(([label, values], i) => ({
+    label,
+    data: cfg.log ? values.map(v => (v == null || v === 0) ? null : v) : values,
+    borderColor: pal[i],
+    backgroundColor: pal[i],
+    pointBackgroundColor: pal[i],
+    pointBorderColor: pal[i],
+    pointRadius: 3,
+    pointHoverRadius: 6,
+    borderWidth: 2,
+    tension: 0,
+    spanGaps: false,
+  }));
+  charts[key] = new Chart(document.getElementById(cfg.id), {
+    type: 'line',
+    data: { labels: DATA.months, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        x: { grid: { color: grid }, ticks: { color: text }, border: { color: grid } },
+        y: {
+          type: cfg.log ? 'logarithmic' : 'linear',
+          beginAtZero: !cfg.log,
+          min: cfg.log ? 1 : undefined,
+          grid: { color: grid },
+          ticks: { color: text, callback: (v) => Number(v).toLocaleString('pt-BR') },
+          border: { color: grid },
+          title: { display: true, text: cfg.unit.charAt(0).toUpperCase() + cfg.unit.slice(1) + ' por mês', color: text },
+        },
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { color: fg, usePointStyle: true, pointStyle: 'rect', boxWidth: 12, boxHeight: 12, padding: 14 } },
+        tooltip: {
+          padding: 10,
+          callbacks: {
+            label: (c) => '  ' + c.dataset.label + ': ' + nf(c.parsed.y),
+            footer: (items) => 'Total do mês: ' + nf(monthTotals(cfg.series)[items[0] ? items[0].dataIndex : 0]),
+          },
+        },
+      },
+    },
+  });
+  renderTable(key);
+  renderHighlights(key);
+}
+
+// Monthly table: peak per column in bold, bar in the total column shows each month's share of the peak month.
+function renderTable(key) {
+  const cfg = CHARTS[key];
+  const pal = palette();
+  const labels = Object.keys(cfg.series);
+  const mt = monthTotals(cfg.series);
+  const maxMonth = Math.max(...mt, 1);
+  const colMax = labels.map(l => Math.max(...cfg.series[l].map(v => v || 0), 0));
+  document.getElementById('h-' + key).innerHTML = '<tr><th>Mês</th>' + labels.map((l, i) =>
+    '<th><span class="swatch" style="background:' + pal[i] + '"></span>' + l + '</th>').join('') + '<th>Total</th></tr>';
+  const sums = labels.map(() => 0);
+  let grand = 0, rows = '';
+  DATA.months.forEach((m, mi) => {
+    let rowTotal = 0, any = false;
+    const cells = labels.map((l, i) => {
+      const v = cfg.series[l][mi];
+      if (v != null) { sums[i] += v; rowTotal += v; any = true; }
+      const cls = (v != null && v > 0 && v === colMax[i]) ? ' class="peak"' : (v == null ? ' class="empty"' : '');
+      return '<td' + cls + '>' + nf(v) + '</td>';
+    }).join('');
+    grand += rowTotal;
+    const w = Math.round((mt[mi] / maxMonth) * 100);
+    rows += '<tr><td>' + monthName[m] + '</td>' + cells + '<td class="total bar" style="--w:' + w + '%">' + (any ? nf(rowTotal) : '—') + '</td></tr>';
+  });
+  document.getElementById('b-' + key).innerHTML = rows;
+  document.getElementById('f-' + key).innerHTML = '<tr><td>Total do ano</td>' + sums.map(s => '<td>' + nf(s) + '</td>').join('') + '<td>' + nf(grand) + '</td></tr>';
+}
+
+// Varal Solidário breakdown by category and month. Months with no register show "—".
+function renderVaralTable() {
+  const v = DATA.varal;
+  const labels = Object.keys(v);
+  document.getElementById('h-var').innerHTML = '<tr><th>Mês</th>' + labels.map(l => '<th>' + l + '</th>').join('') + '<th>Total</th></tr>';
+  const sums = labels.map(() => 0);
+  let grand = 0, rows = '';
+  DATA.months.forEach((m, mi) => {
+    let rowTotal = 0, any = false;
+    const cells = labels.map((l, i) => {
+      const x = v[l][mi];
+      if (x != null) { sums[i] += x; rowTotal += x; any = true; }
+      return '<td' + (x == null ? ' class="empty"' : '') + '>' + nf(x) + '</td>';
+    }).join('');
+    grand += rowTotal;
+    rows += '<tr><td>' + monthName[m] + '</td>' + cells + '<td class="total">' + (any ? nf(rowTotal) : '—') + '</td></tr>';
+  });
+  document.getElementById('b-var').innerHTML = rows;
+  document.getElementById('f-var').innerHTML = '<tr><td>Total do ano</td>' + sums.map(s => '<td>' + nf(s) + '</td>').join('') + '<td>' + nf(grand) + '</td></tr>';
+}
+
+// Column chart: total items per month, with the value written above each column.
+const valueLabels = {
+  id: 'valueLabels',
+  afterDatasetsDraw(chart) {
+    const { ctx } = chart;
+    const meta = chart.getDatasetMeta(0);
+    ctx.save();
+    ctx.font = '600 12px system-ui, sans-serif';
+    ctx.fillStyle = cssVar('--fg');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    meta.data.forEach((bar, i) => {
+      const v = chart.data.datasets[0].data[i];
+      if (v == null) return;
+      ctx.fillText(nf(v), bar.x, bar.y - 4);
+    });
+    ctx.restore();
+  },
+};
+function buildMonthColumns() {
+  const text = cssVar('--muted');
+  const grid = cssVar('--grid');
+  const total = DATA.monthly;
+  if (charts.mes) charts.mes.destroy();
+  charts.mes = new Chart(document.getElementById('c-mes'), {
+    type: 'bar',
+    data: { labels: DATA.months, datasets: [{ label: 'Total de itens', data: total, backgroundColor: single(), borderRadius: 4, maxBarThickness: 48 }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { grid: { display: false }, ticks: { color: text }, border: { color: grid } },
+        y: { beginAtZero: true, grid: { color: grid }, ticks: { color: text, callback: (v) => Number(v).toLocaleString('pt-BR') }, border: { color: grid },
+             title: { display: true, text: 'Itens por mês', color: text } },
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { padding: 10, callbacks: { label: (c) => '  ' + nf(c.parsed.y) + ' itens' } },
+      },
+    },
+    plugins: [valueLabels],
+  });
+}
+
+// Horizontal bars: top 10 neighborhoods by items delivered.
+function buildBairros() {
+  const text = cssVar('--muted');
+  const grid = cssVar('--grid');
+  const fg = cssVar('--fg');
+  if (charts.bairros) charts.bairros.destroy();
+  charts.bairros = new Chart(document.getElementById('c-bairros'), {
+    type: 'bar',
+    data: {
+      labels: DATA.bairros.map(b => b[0]),
+      datasets: [{ label: 'Itens entregues', data: DATA.bairros.map(b => b[1]), backgroundColor: single(), borderRadius: 4, maxBarThickness: 28 }],
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { beginAtZero: true, grid: { color: grid }, ticks: { color: text, callback: (v) => Number(v).toLocaleString('pt-BR') }, border: { color: grid },
+             title: { display: true, text: 'Itens entregues', color: text } },
+        y: { grid: { display: false }, ticks: { color: fg }, border: { color: grid } },
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { padding: 10, callbacks: { label: (c) => '  ' + nf(c.parsed.x) + ' itens' } },
+      },
+    },
+    plugins: [{
+      id: 'endLabels',
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        const meta = chart.getDatasetMeta(0);
+        ctx.save();
+        ctx.font = '600 12px system-ui, sans-serif';
+        ctx.fillStyle = cssVar('--fg');
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        meta.data.forEach((bar, i) => ctx.fillText(nf(chart.data.datasets[0].data[i]), bar.x + 6, bar.y));
+        ctx.restore();
+      },
+    }],
+  });
+}
+
+function buildAll() {
+  buildMonthColumns();
+  buildBairros();
+  Object.keys(CHARTS).forEach(build);
+}
+
+// Tabs: the hidden panel is not drawn, so charts are resized when a tab becomes visible.
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('[data-tab]').forEach(b => {
+      const on = b === btn;
+      b.setAttribute('aria-selected', String(on));
+    });
+    document.getElementById('tab-geral').hidden = target !== 'geral';
+    document.getElementById('tab-detalhes').hidden = target !== 'detalhes';
+    Object.values(charts).forEach(c => c.resize());
+  });
+});
+
+document.querySelectorAll('[data-log]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.log;
+    CHARTS[key].log = !CHARTS[key].log;
+    btn.setAttribute('aria-pressed', String(CHARTS[key].log));
+    btn.textContent = CHARTS[key].log ? 'Escala linear' : 'Escala logarítmica';
+    build(key);
+  });
+});
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { buildAll(); });
+buildAll();
+renderVaralTable();
+</script>
+
+</body></html>
