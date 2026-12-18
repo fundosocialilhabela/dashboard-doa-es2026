@@ -166,6 +166,37 @@ footer { max-width: 1200px; margin: 0 auto; display: flex; justify-content: spac
 .btn[aria-pressed="true"][data-tipo] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
 .logo { flex: none; height: 64px; width: auto; max-width: none; background: #fff; padding: 5px 12px; border-radius: 10px; display: block; }
 @media (min-width: 900px) and (min-height: 560px) { body:has(#tab-geral:not([hidden])) .logo { height: 54px; padding: 4px 10px; } }
+/* Cabeçalho centralizado: logo + título. */
+.band-inner { align-items: center; }
+.brand-row { justify-content: center; gap: 18px; flex-wrap: nowrap; }
+.brand-row h1 { text-align: center; line-height: 1.15; }
+.tabs { justify-content: center; }
+@media (min-width: 900px) and (min-height: 560px) {
+  body:has(#tab-geral:not([hidden])) .band-inner { max-width: 1600px; }
+  body:has(#tab-geral:not([hidden])) .brand-row { margin-bottom: 6px; }
+}
+@media (min-width: 900px) and (min-height: 780px) {
+  body:has(#tab-geral:not([hidden])) .band-inner { padding-top: 16px; gap: 10px; }
+  body:has(#tab-geral:not([hidden])) .logo { height: 84px; padding: 6px 16px; border-radius: 14px; }
+  body:has(#tab-geral:not([hidden])) .brand-row h1 { font-size: 2.2rem; letter-spacing: -0.01em; }
+  body:has(#tab-geral:not([hidden])) .brand-row h1 span { display: block; font-size: 1.15rem; margin-top: 4px; opacity: 0.9; }
+  body:has(#tab-geral:not([hidden])) .tabs button { padding: 9px 20px; font-size: 1rem; }
+  body:has(#tab-geral:not([hidden])) main { padding-top: 24px; }
+  #tab-geral:not([hidden]) { justify-content: space-evenly; gap: 20px; }
+  #tab-geral .kpis { gap: 18px; }
+  #tab-geral .kpi { padding: 20px 22px; border-radius: 10px; }
+  #tab-geral .kpi .label { font-size: 0.82rem; }
+  #tab-geral .kpi .value { font-size: 2.6rem; margin-top: 8px; }
+  #tab-geral .overview { flex: none; gap: 24px; }
+  #tab-geral .card { padding: 22px 24px; border-radius: 10px; }
+  #tab-geral .card-head { margin-bottom: 10px; }
+  #tab-geral .card-head h2 { font-size: 1.2rem; }
+  #tab-geral .card-head p { font-size: 0.9rem; }
+  #tab-geral .chart-wrap { flex: 1 1 auto; height: auto; min-height: clamp(240px, calc(100vh - 560px), 400px); }
+  body:has(#tab-geral:not([hidden])) footer { max-width: 1600px; }
+  #tab-geral .note-block { font-size: 0.8rem; margin-top: 10px; }
+  body:has(#tab-geral:not([hidden])) footer { font-size: 0.78rem; padding: 6px 0 4px; }
+}
 </style>
 
 <header class="band">
