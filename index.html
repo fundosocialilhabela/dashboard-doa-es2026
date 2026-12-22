@@ -198,15 +198,6 @@ footer { max-width: 1200px; margin: 0 auto; display: flex; justify-content: spac
   body:has(#tab-geral:not([hidden])) footer { font-size: 0.78rem; padding: 6px 0 4px; }
 }
 
-/* Aba Doações a instituições */
-.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-@media (min-width: 900px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-#tab-instituicoes .chart-wrap { height: 360px; }
-.tt-scroll { max-height: 460px; overflow: auto; }
-.tt th, .tt td { text-align: left; white-space: normal; vertical-align: top; }
-.tt td:first-child, .tt th:first-child { white-space: nowrap; }
-.tt td:nth-child(3) { min-width: 200px; }
-.tag-t { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--pill); color: var(--fg); }
 /* Lista de tipos */
 .tlist { list-style: none; margin: 0; padding: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-around; gap: 6px; }
 .tlist li { flex: 1 1 0; display: flex; min-height: 0; }
@@ -274,7 +265,6 @@ footer { max-width: 1200px; margin: 0 auto; display: flex; justify-content: spac
     <nav class="tabs" role="tablist" aria-label="Seções do painel">
       <button type="button" role="tab" id="tab-btn-geral" aria-controls="tab-geral" aria-selected="true" data-tab="geral">Visão geral</button>
       <button type="button" role="tab" id="tab-btn-detalhes" aria-controls="tab-detalhes" aria-selected="false" data-tab="detalhes">Detalhes por categoria</button>
-      <button type="button" role="tab" id="tab-btn-instituicoes" aria-controls="tab-instituicoes" aria-selected="false" data-tab="instituicoes">Doações a instituições</button>
     </nav>
   </div>
 </header>
@@ -316,30 +306,6 @@ footer { max-width: 1200px; margin: 0 auto; display: flex; justify-content: spac
         <p class="hint">Dica: clique nas barras para filtrar por bairro</p>
       </section>
     </div>
-  </section>
-
-  <section class="tab" id="tab-instituicoes" role="tabpanel" aria-labelledby="tab-btn-instituicoes" hidden>
-    <section class="kpis" aria-label="Indicadores dos termos">
-      <div class="kpi" style="--accent: var(--kpi-1); --accent-ink: var(--kpi-1);"><p class="label">Termos de doação</p><p class="value" id="i-doa">—</p></div>
-      <div class="kpi" style="--accent: var(--kpi-2); --accent-ink: var(--kpi-2);"><p class="label">Instituições atendidas</p><p class="value" id="i-inst">—</p></div>
-      <div class="kpi" style="--accent: var(--kpi-3); --accent-ink: var(--kpi-3);"><p class="label">Itens doados (unidades)</p><p class="value" id="i-itens">—</p></div>
-      <div class="kpi" style="--accent: var(--kpi-4); --accent-ink: var(--kpi-4);"><p class="label">Termos de empréstimo</p><p class="value" id="i-emp">—</p></div>
-      <div class="kpi" style="--accent: var(--kpi-5); --accent-ink: var(--kpi-5);"><p class="label">Termos de recebimento</p><p class="value" id="i-rec">—</p></div>
-    </section>
-    <div class="two">
-      <section class="card" aria-labelledby="t-imes">
-        <div class="card-head"><div><h2 id="t-imes">Termos de doação por mês</h2><p>Doações formalizadas por termo a instituições e secretarias.</p></div></div>
-        <div class="chart-wrap"><canvas id="c-imes" role="img" aria-labelledby="t-imes"></canvas></div>
-      </section>
-      <section class="card" aria-labelledby="t-iinst">
-        <div class="card-head"><div><h2 id="t-iinst">Itens doados por instituição</h2><p>Soma das unidades, kits e caixas dos termos de doação.</p></div></div>
-        <div class="chart-wrap"><canvas id="c-iinst" role="img" aria-labelledby="t-iinst"></canvas></div>
-      </section>
-    </div>
-    <section class="card" aria-labelledby="t-ilist">
-      <div class="card-head"><div><h2 id="t-ilist">Termos registrados em 2026</h2><p>Doações, empréstimos e recebimentos, com os itens de cada termo.</p></div></div>
-      <div class="table-view"><div class="table-scroll tt-scroll"><table class="tt"><thead><tr><th>Data</th><th>Tipo</th><th>Instituição</th><th>Itens</th></tr></thead><tbody id="b-termos"></tbody></table></div></div>
-    </section>
   </section>
 
   <!-- Aba 2: detalhes por categoria -->
@@ -872,40 +838,7 @@ function updateGeral() {
   document.getElementById('f-mes').value = flt.m ?? ''; document.getElementById('f-bairro').value = flt.b ?? ''; document.getElementById('f-tipo').value = flt.t ?? '';
 }
 
-// ---- Aba Doações a instituições (dados dos termos: só quantidades, sem dados pessoais) ----
-const TERMOS = [["T01","Doação","2026-02-06","APAE de Ilhabela","Galão de água (20 L)",200,"L"],["T02","Doação","2026-02-06","Projeto Viva a Vida","Arroz",48,"kg"],["T02","Doação","2026-02-06","Projeto Viva a Vida","Feijão",47,"kg"],["T02","Doação","2026-02-06","Projeto Viva a Vida","Macarrão",4,"kg"],["T02","Doação","2026-02-06","Projeto Viva a Vida","Açúcar",20,"kg"],["T02","Doação","2026-02-06","Projeto Viva a Vida","Sal",3,"kg"],["T02","Doação","2026-02-06","Projeto Viva a Vida","Trigo",2,"kg"],["T02","Doação","2026-02-06","Projeto Viva a Vida","Fubá",1,"kg"],["T02","Doação","2026-02-06","Projeto Viva a Vida","Farofa",0.5,"kg"],["T02","Doação","2026-02-06","Projeto Viva a Vida","Água",60,"L"],["T03","Doação","2026-03-06","Casa de Acolhimento Feminino","Kit de roupas",10,"kit"],["T04","Doação","2026-03-12","Secretaria de Mobilidade e Segurança Pública","Colchonete",4,"un"],["T04","Doação","2026-03-12","Secretaria de Mobilidade e Segurança Pública","Lençol de cama",4,"un"],["T04","Doação","2026-03-12","Secretaria de Mobilidade e Segurança Pública","Cobertor",4,"un"],["T04","Doação","2026-03-12","Secretaria de Mobilidade e Segurança Pública","Travesseiro",4,"un"],["T05","Doação","2026-03-26","Secretaria de Assistência Social (Casa de Passagem)","Toalha",12,"un"],["T06","Doação","2026-04-07","Secretaria de Desenvolvimento e Inclusão Social","Lenço",19,"un"],["T07","Doação","2026-04-14","Secretaria de Pesca","Colchão solteiro",null,"un"],["T07","Doação","2026-04-14","Secretaria de Pesca","Cobertor",null,"un"],["T07","Doação","2026-04-14","Secretaria de Pesca","Travesseiro",null,"un"],["T07","Doação","2026-04-14","Secretaria de Pesca","Lençol",null,"un"],["T08","Doação","2026-05-05","CAPS I - Centro de Atenção Psicossocial","Prensa térmica para sublimação em canecas",1,"un"],["T09","Doação","2026-05-22","Secretaria de Desenvolvimento e Inclusão Social","Colchão solteiro",2,"un"],["T10","Doação","2026-05-27","APAE de Ilhabela","Pote",40,"un"],["T11","Doação","2026-05-27","APAE de Ilhabela","Bate mão",4,"un"],["T11","Doação","2026-05-27","APAE de Ilhabela","Luva",3,"un"],["T11","Doação","2026-05-27","APAE de Ilhabela","Puxa-saco",4,"un"],["T11","Doação","2026-05-27","APAE de Ilhabela","Pano de prato",2,"un"],["T11","Doação","2026-05-27","APAE de Ilhabela","Carregador de comida",2,"un"],["T12","Doação",null,"APAE de Ilhabela","Meia",45,"un"],["T12","Doação",null,"APAE de Ilhabela","Chaveiro",12,"un"],["T12","Doação",null,"APAE de Ilhabela","Boné",17,"un"],["T12","Doação",null,"APAE de Ilhabela","Cinto",4,"un"],["T12","Doação",null,"APAE de Ilhabela","Manta",2,"un"],["T12","Doação",null,"APAE de Ilhabela","Suporte para celular",2,"un"],["T12","Doação",null,"APAE de Ilhabela","Bolsa",1,"un"],["T12","Doação",null,"APAE de Ilhabela","Pote",30,"un"],["T12","Doação",null,"APAE de Ilhabela","Vestimenta",6,"un"],["T12","Doação",null,"APAE de Ilhabela","Rede",3,"un"],["T13","Doação","2026-06-02","CAPS I - Centro de Atenção Psicossocial","Peça de tecido",1,"un"],["T14","Doação","2026-06-23","Gabinete de vereador","Colchão de solteiro",4,"un"],["T15","Doação","2026-07-29","Secretaria de Comunidades Tradicionais, Pesca e Agricultura","Kit de alimentos",7,"kit"],["T16","Doação","2026-07-29","Secretaria de Pesca","Talheres",100,"un"],["T16","Doação","2026-07-29","Secretaria de Pesca","Pratos",100,"un"],["T17","Doação","2026-08-08","Procuradoria Especial da Mulher","Toalha",10,"un"],["T18","Empréstimo","2026-03-31","Sociedade Amigos de Bairro do Reino","Mesa de escritório",1,"un"],["T18","Empréstimo","2026-03-31","Sociedade Amigos de Bairro do Reino","Cadeira sem braço",2,"un"],["T19","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Geladeira",1,"un"],["T19","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Estante de aço",1,"un"],["T20","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Micro-ondas",1,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Cadeira de barbearia",2,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Tesoura",4,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Máquina de cortar cabelo",5,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Toalha",8,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Capa",5,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Pente",5,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Pincel",5,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Navalha",5,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Caixa de lâminas",2,"cx"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Secador",1,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Gel para cabelo",2,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Caixa de luva",1,"cx"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Cumbuca",5,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Espuma de barbear",1,"un"],["T21","Empréstimo",null,"Sociedade Amigos de Bairro do Reino","Creme de cabelo",1,"un"],["T22","Empréstimo",null,"Secretaria de Desenvolvimento e Inclusão Social","Suqueira",4,"un"],["T23","Recebimento","2026-03-24","Secretaria de Esporte de Ilhabela","Alimentos",1000,"kg"],["T24","Recebimento","2026-10-01","Doador não identificado","Máquina de costura (tapeçaria)",6,"un"]];
-function wrapL(s, n) { const out = []; let cur = ''; s.split(' ').forEach(w => { if ((cur + ' ' + w).trim().length > n && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); out.push(cur); return out; }
-function buildInst() {
-  const text = cssVar('--muted'), grid = cssVar('--grid');
-  const termos = {};
-  TERMOS.forEach(r => { (termos[r[0]] = termos[r[0]] || { tipo: r[1], data: r[2], inst: r[3], itens: [] }).itens.push(r); });
-  const T = Object.entries(termos).map(([n, t]) => ({ n, ...t }));
-  const doa = T.filter(t => t.tipo === 'Doação');
-  const un = (r) => ['un', 'kit', 'cx'].includes(r[6]) && r[5] != null;
-  const porInst = {}; doa.forEach(t => t.itens.forEach(r => { if (un(r)) porInst[t.inst] = (porInst[t.inst] || 0) + r[5]; }));
-  const put = (id, v) => document.getElementById(id).textContent = nf(v);
-  put('i-doa', doa.length); put('i-inst', new Set(doa.map(t => t.inst)).size);
-  put('i-itens', Object.values(porInst).reduce((a, b) => a + b, 0));
-  put('i-emp', T.filter(t => t.tipo === 'Empréstimo').length); put('i-rec', T.filter(t => t.tipo === 'Recebimento').length);
-  const meses = DATA.months.map((_, i) => doa.filter(t => t.data && Number(t.data.slice(5, 7)) === i + 1).length);
-  const semData = doa.filter(t => !t.data).length;
-  const labels = DATA.months.slice(1, 8).concat(semData ? ['Sem data'] : []), vals = meses.slice(1, 8).concat(semData ? [semData] : []);
-  if (charts.t1) charts.t1.destroy(); if (charts.t2) charts.t2.destroy();
-  charts.t1 = new Chart(document.getElementById('c-imes'), { type: 'bar', data: { labels, datasets: [{ data: vals, backgroundColor: single(), borderRadius: 4, maxBarThickness: 48 }] },
-    options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 18 } }, scales: { x: { grid: { display: false }, ticks: { color: text }, border: { color: grid } }, y: { beginAtZero: true, ticks: { color: text, precision: 0 }, grid: { color: grid }, border: { color: grid }, title: { display: true, text: 'Termos', color: text } } },
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => '  ' + c.parsed.y + ' termo(s)' } } } }, plugins: [valueLabels] });
-  const top = Object.entries(porInst).sort((a, b) => b[1] - a[1]);
-  charts.t2 = new Chart(document.getElementById('c-iinst'), { type: 'bar', data: { labels: top.map(t => wrapL(t[0], 26)), datasets: [{ data: top.map(t => t[1]), backgroundColor: single(), borderRadius: 4, maxBarThickness: 22 }] },
-    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 40 } }, scales: { x: { beginAtZero: true, grid: { color: grid }, ticks: { color: text }, border: { color: grid } }, y: { grid: { display: false }, ticks: { color: text, autoSkip: false, font: { size: 10.5 } }, border: { color: grid } } },
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => '  ' + nf(c.parsed.x) + ' itens' } } } }, plugins: [hLabels] });
-  const fmt = (r) => r[4] + (r[5] == null ? ' (qtd. não informada)' : ' (' + nf(r[5]) + (r[6] === 'un' ? '' : ' ' + r[6]) + ')');
-  const dt = (d, n) => n === 'T24' ? 'Out/2026' : d ? d.slice(8) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : 'Sem data';
-  T.sort((a, b) => (b.data || '0') < (a.data || '0') ? -1 : 1);
-  document.getElementById('b-termos').innerHTML = T.map(t => '<tr><td>' + dt(t.data, t.n) + '</td><td><span class="tag-t">' + t.tipo + '</span></td><td>' + t.inst + '</td><td>' + t.itens.map(fmt).join(', ') + '</td></tr>').join('');
-}
-
 function buildAll() {
-  buildInst();
   buildVaral();
   buildTipos();
   buildGeral();
@@ -920,7 +853,7 @@ document.querySelectorAll('[data-tab]').forEach(btn => {
       const on = b === btn;
       b.setAttribute('aria-selected', String(on));
     });
-    ['geral', 'detalhes', 'instituicoes'].forEach(k => { document.getElementById('tab-' + k).hidden = target !== k; });
+    ['geral', 'detalhes'].forEach(k => { document.getElementById('tab-' + k).hidden = target !== k; });
     Object.values(charts).forEach(c => c.resize());
   });
 });
